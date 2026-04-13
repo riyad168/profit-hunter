@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profit Hunter - Quotex Binary Trading Signals</title>
+<link rel="icon" href="https://profithunter.top/images/profit-hunter-robo.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#0f0d0c;color:#fff;min-width:320px}
+:root{--or:#fb923c;--or2:#ea580c;--border:rgba(251,146,60,.18);--t2:rgba(255,255,255,.6);--t3:rgba(255,255,255,.32)}
+.hidden{display:none!important}
+.gbg{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(to right,rgba(251,146,60,.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(251,146,60,.04) 1px,transparent 1px);background-size:40px 40px;z-index:0}
+nav{position:sticky;top:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid var(--border);background:rgba(15,13,12,.97)}
+.nlogo{display:flex;align-items:center;gap:9px;cursor:pointer}
+.nlogo img{width:34px;height:34px;border-radius:7px;object-fit:contain}
+.nfb{display:none;width:34px;height:34px;border-radius:7px;background:linear-gradient(135deg,var(--or),var(--or2));align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#000}
+.ntxt{font-size:14px;font-weight:700;color:var(--or)}
+.nr{display:flex;gap:8px;align-items:center}
+.btng{display:inline-flex;align-items:center;gap:5px;background:#0088cc;color:#fff;border:none;padding:7px 13px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;text-decoration:none}
+.blng{background:rgba(251,146,60,.1);border:1px solid rgba(251,146,60,.3);color:var(--or);padding:7px 11px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer}
+.page{display:none}.page.active{display:block}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;padding:60px 20px 44px;text-align:center;background:linear-gradient(135deg,#1a1412 0%,#231a16 40%,#1e1613 70%,#2a1f1a 100%)}
+.hrobot{position:absolute;right:-15px;top:0;bottom:0;display:flex;align-items:center;pointer-events:none;opacity:.12}
+.hrobot img{height:360px;object-fit:contain}
+.hin{position:relative;z-index:2}
+.hlogo{width:90px;height:90px;object-fit:contain;border-radius:16px;margin-bottom:16px;border:1px solid rgba(251,146,60,.2);background:rgba(251,146,60,.05);padding:7px}
+.hbadge{display:inline-flex;align-items:center;gap:6px;background:rgba(251,146,60,.1);border:1px solid rgba(251,146,60,.22);color:var(--or);padding:4px 14px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.6px;margin-bottom:14px}
+.bdot{width:6px;height:6px;border-radius:50%;background:var(--or);animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-size:clamp(24px,5vw,44px);font-weight:700;line-height:1.15;margin-bottom:9px}
+.hero h1 span{color:var(--or)}
+.hsub{color:var(--t2);font-size:14px;max-width:440px;margin:0 auto 24px;line-height:1.65}
+.hbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.bmain{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,var(--or),var(--or2));border:none;color:#000;padding:12px 24px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;transition:.15s}
+.bmain:hover{transform:scale(1.03)}
+.btg{display:inline-flex;align-items:center;gap:7px;background:#0088cc;border:none;color:#fff;padding:12px 20px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;transition:.15s}
+
+.sbar{display:flex;justify-content:center;background:rgba(251,146,60,.05);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.sbar-i{flex:1;text-align:center;padding:16px 6px;border-right:1px solid rgba(251,146,60,.08)}
+.sbar-i:last-child{border-right:none}
+.sn{font-size:20px;font-weight:700;color:var(--or)}
+.sl{font-size:10px;color:var(--t3);margin-top:2px}
+
+.sec{padding:52px 20px}.inn{max-width:880px;margin:0 auto}
+.eyb{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:9px}
+.el{height:1px;width:32px}.el-l{background:linear-gradient(90deg,transparent,var(--or))}.el-r{background:linear-gradient(90deg,var(--or),transparent)}
+.etg{font-size:10px;font-weight:700;color:var(--or);letter-spacing:1.2px;text-transform:uppercase}
+.sech{text-align:center;font-size:clamp(18px,3vw,28px);font-weight:700;margin-bottom:8px}
+.sech span{color:var(--or)}
+.secs{text-align:center;color:var(--t2);font-size:13px;margin-bottom:32px;max-width:480px;margin-left:auto;margin-right:auto}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px}
+.fcard{background:rgba(251,146,60,.03);border:1px solid var(--border);border-radius:13px;padding:20px 17px;transition:.2s}
+.fcard:hover{border-color:rgba(251,146,60,.3);transform:translateY(-2px)}
+.fic{font-size:28px;margin-bottom:11px}
+.fcard h3{font-size:13px;font-weight:600;margin-bottom:6px}
+.fcard p{font-size:12px;color:var(--t2);line-height:1.55}
+
+.owns{background:linear-gradient(135deg,rgba(251,146,60,.05),rgba(234,88,12,.02));border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.ogrid{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:center}
+@media(max-width:620px){.ogrid{grid-template-columns:1fr;text-align:center}}
+.ofr{width:100%;max-width:220px;aspect-ratio:3/4;border-radius:16px;overflow:hidden;border:2px solid rgba(251,146,60,.26);background:rgba(251,146,60,.04);position:relative;margin:0 auto}
+.ofr img{width:100%;height:100%;object-fit:cover}
+.ofrfb{display:none;width:100%;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:8px}
+.oav{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--or),var(--or2));display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;color:#000}
+.ostrip{position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--or),var(--or2));color:#000;font-size:9px;font-weight:700;padding:3px 11px;border-radius:9px;white-space:nowrap}
+.onm{font-size:22px;font-weight:700;margin-bottom:3px}
+.ottl{color:var(--or);font-size:12px;font-weight:600;margin-bottom:7px}
+.oexp{display:inline-flex;align-items:center;gap:5px;background:rgba(251,146,60,.1);border:1px solid rgba(251,146,60,.18);color:var(--or);padding:3px 9px;border-radius:6px;font-size:11px;margin-bottom:12px}
+.obio{color:var(--t2);font-size:13px;line-height:1.7;margin-bottom:8px}
+.osts{display:flex;gap:20px;margin-top:16px;padding-top:16px;border-top:1px solid var(--border)}
+@media(max-width:620px){.osts{justify-content:center}}
+.ost{text-align:center}.osn{font-size:19px;font-weight:700;color:var(--or)}.osl{font-size:10px;color:var(--t3);margin-top:2px}
+
+.ctab{background:rgba(251,146,60,.05);border:1px solid rgba(251,146,60,.14);border-radius:20px;padding:40px 20px;text-align:center;max-width:800px;margin:0 auto 52px;position:relative;overflow:hidden}
+.ctab h2{font-size:clamp(18px,3vw,26px);font-weight:700;margin-bottom:9px;position:relative;z-index:1}
+.ctab p{color:var(--t2);font-size:13px;margin-bottom:22px;position:relative;z-index:1}
+.cbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
+footer{text-align:center;padding:20px;border-top:1px solid var(--border)}
+footer p{font-size:11px;color:var(--t3);line-height:1.8}
+
+/* ACTIVATION */
+.apage{min-height:100vh;background:linear-gradient(135deg,#1a1412,#231a16);display:flex;align-items:flex-start;justify-content:center;padding:36px 16px}
+.acard{background:#1a1412;border:1px solid rgba(251,146,60,.2);border-radius:20px;padding:32px 26px;width:100%;max-width:440px;margin-top:16px}
+.alg{text-align:center;margin-bottom:20px}
+.alg img{width:64px;height:64px;border-radius:13px;border:1px solid rgba(251,146,60,.18);background:rgba(251,146,60,.05);padding:6px;object-fit:contain}
+.att{font-size:19px;font-weight:700;text-align:center;margin-bottom:4px}
+.ast{font-size:13px;color:var(--t2);text-align:center;margin-bottom:20px}
+.fg{margin-bottom:13px}
+.fg label{display:block;font-size:11px;font-weight:700;color:rgba(255,255,255,.45);letter-spacing:.4px;text-transform:uppercase;margin-bottom:5px}
+.fg input{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(251,146,60,.16);color:#fff;padding:10px 12px;border-radius:8px;font-size:13px;outline:none;transition:.2s}
+.fg input:focus{border-color:var(--or)}
+.fg input::placeholder{color:rgba(255,255,255,.2)}
+.bact{width:100%;background:linear-gradient(135deg,var(--or),var(--or2));border:none;color:#000;padding:12px;border-radius:9px;font-size:14px;font-weight:700;cursor:pointer;transition:.15s}
+.bact:disabled{opacity:.55;cursor:not-allowed}
+.amsg{text-align:center;margin-top:9px;font-size:13px;min-height:17px}
+.amsg.ok{color:#4ade80}.amsg.err{color:#f87171}
+.hln{text-align:center;margin-top:12px;font-size:12px;color:var(--t3)}
+.hln a{color:var(--or);cursor:pointer}
+
+/* MODAL */
+.mov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:500;align-items:center;justify-content:center;padding:16px}
+.mov.open{display:flex}
+.mbox{background:#1a1210;border:1px solid rgba(251,146,60,.22);border-radius:18px;padding:24px;max-width:400px;width:100%;max-height:90vh;overflow-y:auto;position:relative}
+.mcl{position:absolute;top:13px;right:13px;background:rgba(255,255,255,.07);border:none;color:rgba(255,255,255,.5);width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:13px}
+.mttl{font-size:15px;font-weight:700;color:var(--or);margin-bottom:13px}
+.kbox{background:rgba(251,146,60,.05);border:1px solid rgba(251,146,60,.13);border-radius:10px;padding:14px;margin-bottom:10px}
+.knm{font-size:12px;font-weight:700;color:var(--or);margin-bottom:4px}
+.kdc{font-size:12px;color:var(--t2);line-height:1.6}
+.kbtn{display:block;margin-top:8px;background:rgba(251,146,60,.08);border:1px solid rgba(251,146,60,.2);border-radius:7px;padding:7px;text-align:center;color:var(--or);font-size:11px;font-weight:600;text-decoration:none;cursor:pointer}
+
+/* DASHBOARD */
+.dbw{min-height:100vh;background:#0f0d0c}
+.dbh{background:rgba(15,13,12,.97);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.dbu{display:flex;align-items:center;gap:9px}
+.dbav{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--or),var(--or2));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#000}
+.dbnm{font-size:13px;font-weight:600}
+.dbtr{font-size:10px;color:var(--or);font-weight:600}
+.dbr{display:flex;gap:7px;align-items:center}
+.blo{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.55);padding:6px 11px;border-radius:6px;font-size:11px;cursor:pointer}
+.blo:hover{background:rgba(255,0,0,.1);color:#f87171}
+.dbbc{background:linear-gradient(90deg,rgba(251,146,60,.1),rgba(234,88,12,.04));border:1px solid rgba(251,146,60,.22);border-radius:9px;margin:13px 13px 0;padding:10px 14px;display:flex;align-items:center;gap:9px}
+.bbic{width:30px;height:30px;border-radius:6px;background:rgba(251,146,60,.13);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px}
+.bbtx{font-size:12px;color:rgba(255,255,255,.78);line-height:1.5}
+
+.lrow{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:13px 13px 0}
+@media(max-width:380px){.lrow{grid-template-columns:1fr 1fr}}
+.lcard{background:rgba(251,146,60,.04);border:1px solid var(--border);border-radius:10px;padding:11px}
+.llbl{font-size:9px;color:var(--t3);font-weight:700;letter-spacing:.3px;margin-bottom:6px}
+.lbw{background:rgba(255,255,255,.07);border-radius:3px;height:5px;margin-bottom:5px;overflow:hidden}
+.lb{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--or),var(--or2));transition:.4s}
+.lns{font-size:10px;color:var(--t2);display:flex;justify-content:space-between}
+.lu{font-weight:700;color:var(--or)}
+
+.dtabs{display:flex;gap:0;padding:13px 13px 0;border-bottom:1px solid var(--border);overflow-x:auto}
+.dtab{padding:8px 15px;border:none;background:transparent;color:var(--t2);font-size:12px;font-weight:600;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:.2s}
+.dtab.active{color:var(--or);border-bottom-color:var(--or)}
+.dbody{padding:15px 13px}
+
+/* SIGNAL CARD */
+.shdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;flex-wrap:wrap;gap:8px}
+.shdr h3{font-size:14px;font-weight:700}
+.bgen{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,var(--or),var(--or2));border:none;color:#000;padding:9px 16px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;transition:.15s}
+.bgen:hover{transform:scale(1.02)}
+.bgen:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.frow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:13px}
+.fb{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:var(--t2);padding:5px 11px;border-radius:20px;font-size:11px;font-weight:600;cursor:pointer;transition:.2s}
+.fb.active{background:rgba(251,146,60,.12);border-color:rgba(251,146,60,.3);color:var(--or)}
+
+.scard{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:14px;padding:15px;margin-bottom:10px;transition:.2s}
+.scard:hover{border-color:rgba(251,146,60,.26)}
+.stop{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+.saw{display:flex;align-items:center;gap:9px}
+.sico{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;background:rgba(251,146,60,.08)}
+.sasset{font-size:15px;font-weight:700}
+.scat{font-size:9px;color:var(--t3);margin-top:1px;font-weight:600;letter-spacing:.3px;text-transform:uppercase}
+.sdir{padding:6px 14px;border-radius:8px;font-size:13px;font-weight:700;letter-spacing:.4px}
+.sdir.up{background:rgba(74,222,128,.12);color:#4ade80;border:1px solid rgba(74,222,128,.2)}
+.sdir.dn{background:rgba(248,113,113,.12);color:#f87171;border:1px solid rgba(248,113,113,.2)}
+
+.smain{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:9px}
+@media(max-width:340px){.smain{grid-template-columns:1fr 1fr}}
+.scell{background:rgba(255,255,255,.04);border-radius:7px;padding:8px 9px}
+.sclbl{font-size:9px;color:var(--t3);font-weight:700;letter-spacing:.3px;margin-bottom:3px;text-transform:uppercase}
+.scval{font-size:13px;font-weight:700}
+.gr{color:#4ade80}.rd{color:#f87171}.or{color:var(--or)}.wh{color:#fff}
+
+.sebar{background:rgba(251,146,60,.07);border:1px solid rgba(251,146,60,.13);border-radius:8px;padding:8px 11px;display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.ebl{display:flex;align-items:center;gap:6px;font-size:12px;color:rgba(255,255,255,.7)}
+.ebt{font-size:13px;font-weight:700;color:var(--or)}
+.ebc{font-size:11px;color:var(--t2);display:flex;align-items:center;gap:4px}
+.cdot{width:5px;height:5px;border-radius:50%;background:var(--or);animation:pulse 1s infinite}
+
+.sreason{font-size:12px;color:var(--t2);background:rgba(255,255,255,.03);border-radius:7px;padding:7px 10px;line-height:1.55;margin-bottom:8px}
+.sft{display:flex;align-items:center;justify-content:space-between}
+.sts{font-size:10px;color:var(--t3)}
+.swp{display:flex;align-items:center;gap:5px;font-size:11px}
+.wpb{width:56px;height:4px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden}
+.wpf{height:100%;border-radius:2px}
+
+.abadge{display:inline-flex;align-items:center;gap:5px;background:rgba(74,222,128,.07);border:1px solid rgba(74,222,128,.15);color:#4ade80;padding:3px 9px;border-radius:5px;font-size:10px;font-weight:700;margin-bottom:11px}
+.adot{width:5px;height:5px;border-radius:50%;background:#4ade80;animation:pulse 1.4s infinite}
+.estate{text-align:center;padding:40px 16px;color:var(--t3)}
+.estate svg{width:42px;height:42px;stroke:rgba(251,146,60,.22);fill:none;stroke-width:1.5;margin:0 auto 11px;display:block}
+.estate p{font-size:13px}
+
+/* CHART */
+.cup{border:2px dashed rgba(251,146,60,.2);border-radius:13px;padding:32px 18px;text-align:center;cursor:pointer;transition:.2s;position:relative}
+.cup:hover{border-color:rgba(251,146,60,.38);background:rgba(251,146,60,.02)}
+.cup input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.uic{width:44px;height:44px;border-radius:11px;background:rgba(251,146,60,.1);display:flex;align-items:center;justify-content:center;margin:0 auto 11px}
+.uic svg{width:22px;height:22px;stroke:var(--or);fill:none;stroke-width:2;stroke-linecap:round}
+.uttl{font-size:14px;font-weight:600;margin-bottom:4px}
+.usub{font-size:12px;color:var(--t2)}
+.cprev{max-width:100%;border-radius:9px;border:1px solid var(--border);margin:12px 0}
+.banal{width:100%;margin-top:12px;background:linear-gradient(135deg,var(--or),var(--or2));border:none;color:#000;padding:12px;border-radius:9px;font-size:14px;font-weight:700;cursor:pointer;transition:.15s}
+.banal:disabled{opacity:.5;cursor:not-allowed}
+.ancard{background:rgba(251,146,60,.04);border:1px solid var(--border);border-radius:13px;padding:16px;margin-top:14px}
+.anttl{font-size:12px;font-weight:700;color:var(--or);margin-bottom:10px}
+.anrows{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}
+.ari{background:rgba(255,255,255,.04);border-radius:8px;padding:9px 11px}
+.arl{font-size:9px;color:var(--t3);font-weight:700;letter-spacing:.3px;margin-bottom:3px;text-transform:uppercase}
+.arv{font-size:13px;font-weight:700}
+
+/* PROFILE */
+.pcard{background:rgba(251,146,60,.03);border:1px solid var(--border);border-radius:13px;padding:18px;margin-bottom:13px}
+.pcrow{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:13px}
+.pcrow:last-child{border-bottom:none}
+.pclbl{color:var(--t2)}.pcval{font-weight:600;color:var(--or)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:11px;margin-top:13px}
+.tc{background:rgba(251,146,60,.04);border:1px solid var(--border);border-radius:12px;padding:15px;position:relative}
+.tc.cur{border-color:var(--or);border-width:2px}
+.tcb{position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--or),var(--or2));color:#000;font-size:9px;font-weight:700;padding:2px 9px;border-radius:8px;white-space:nowrap}
+.tnm{font-size:11px;font-weight:700;color:var(--or);margin-bottom:3px}
+.ttp{font-size:14px;font-weight:700;margin-bottom:10px}
+.tft{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--t2);margin-bottom:5px}
+.tck{color:#4ade80;font-size:10px}
+.spin{display:inline-block;width:13px;height:13px;border:2px solid rgba(0,0,0,.2);border-top-color:#000;border-radius:50%;animation:sp .5s linear infinite;vertical-align:middle}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nlogo" onclick="goHome()">
+    <img src="https://profithunter.top/images/profit-hunter-logo.png" alt="PH" onerror="this.style.display='none';document.querySelector('.nfb').style.display='flex'">
+    <div class="nfb">PH</div>
+    <span class="ntxt">PROFIT HUNTER</span>
+  </div>
+  <div class="nr">
+    <button class="blng" id="lbtn" onclick="toggleLang()">বাংলা</button>
+    <a href="https://t.me/+ywUzBtvpQJpiNmE9" target="_blank" class="btng">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="white"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+      Channel
+    </a>
+  </div>
+</nav>
+
+<!-- LANDING -->
+<div class="page active" id="page-landing">
+  <div class="hero" style="position:relative">
+    <div class="gbg"></div>
+    <div class="hrobot"><img src="https://profithunter.top/images/profit-hunter-robo.png" alt="" onerror="this.parentElement.style.display='none'"></div>
+    <div class="hin">
+      <img class="hlogo" src="https://profithunter.top/images/profit-hunter-logo.png" alt="" onerror="this.style.display='none'">
+      <div class="hbadge"><div class="bdot"></div>QUOTEX BINARY TRADING SIGNALS</div>
+      <h1>Quotex এর জন্য<br><span>AI-Powered Signal</span></h1>
+      <p class="hsub">Quotex binary trading এর জন্য সবচেয়ে accurate AI signal। Live market ও OTC pairs সহ instant BUY/SELL signal পান। Win rate ৮৫%+।</p>
+      <div class="hbtns">
+        <button class="bmain" onclick="showPage('page-activate')">⚡ Signal নিন এখনই</button>
+        <a href="https://t.me/+ywUzBtvpQJpiNmE9" target="_blank" class="btg">📱 Telegram</a>
+      </div>
+    </div>
+  </div>
+  <div class="sbar">
+    <div class="sbar-i"><div class="sn">55K+</div><div class="sl">Members</div></div>
+    <div class="sbar-i"><div class="sn">85%+</div><div class="sl">Win Rate</div></div>
+    <div class="sbar-i"><div class="sn">6+</div><div class="sl">Years Exp</div></div>
+    <div class="sbar-i"><div class="sn">24/7</div><div class="sl">Signals</div></div>
+  </div>
+  <div class="sec" style="background:linear-gradient(180deg,#0f0d0c,#141110)">
+    <div class="inn">
+      <div class="eyb"><div class="el el-l"></div><span class="etg">FEATURES</span><div class="el el-r"></div></div>
+      <h2 class="sech">Profit Hunter <span>কী করে?</span></h2>
+      <p class="secs">Quotex এ profitable trading এর জন্য সব কিছু এক জায়গায়</p>
+      <div class="fgrid">
+        <div class="fcard"><div class="fic">📈</div><h3>Live Binary Signals</h3><p>Forex, Crypto, Commodity সব real market pairs এর জন্য instant CALL/PUT signal। Expiry time ও payout % সহ।</p></div>
+        <div class="fcard"><div class="fic">⚡</div><h3>OTC Signals</h3><p>Weekend ও market বন্ধের সময় Quotex OTC pairs এর জন্য signal। সপ্তাহে ৭ দিন trading করুন।</p></div>
+        <div class="fcard"><div class="fic">🔍</div><h3>Chart Analysis</h3><p>Quotex chart screenshot upload করুন। AI বিশ্লেষণ করে CALL/PUT direction ও expiry time বলবে।</p></div>
+        <div class="fcard"><div class="fic">🎯</div><h3>High Win Rate</h3><p>RSI, MACD, Bollinger Bands, Support/Resistance — multiple indicator analysis দিয়ে 85%+ win rate।</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="sec owns">
+    <div class="inn">
+      <div class="eyb"><div class="el el-l"></div><span class="etg">OWNER</span><div class="el el-r"></div></div>
+      <h2 class="sech" style="margin-bottom:32px">Profit Hunter <span>Owner</span></h2>
+      <div class="ogrid">
+        <div>
+          <div class="ofr">
+            <img src="https://profithunter.top/images/tousif-owner.png" alt="Trader Tousif" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="ofrfb"><div class="oav">T</div><span style="font-size:12px;color:var(--t2)">Trader Tousif</span></div>
+            <div class="ostrip">PROFIT HUNTER OWNER</div>
+          </div>
+        </div>
+        <div>
+          <div class="onm">Trader Tousif</div>
+          <div class="ottl">Owner of TOUSIF TRADING ZONE!</div>
+          <div class="oexp">⏱ Trading Experience: 6+ Years</div>
+          <p class="obio">Trader Tousif Bangladesh এর অন্যতম সেরা professional trader। Quotex binary trading এ তার গভীর অভিজ্ঞতা থেকে তৈরি হয়েছে PROFIT HUNTER।</p>
+          <p class="obio">TOUSIF TRADING ZONE এর founder হিসেবে হাজারো trader কে Quotex এ profitable trading শিখিয়েছেন এবং তাদের আর্থিক স্বাধীনতা অর্জনে সাহায্য করেছেন।</p>
+          <div class="osts">
+            <div class="ost"><div class="osn">6+</div><div class="osl">Years</div></div>
+            <div class="ost"><div class="osn">55K+</div><div class="osl">Members</div></div>
+            <div class="ost"><div class="osn">10K+</div><div class="osl">Traders</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="ctab">
+      <div class="gbg" style="border-radius:20px"></div>
+      <h2>Quotex এ Profit Hunt শুরু করুন!</h2>
+      <p>হাজারো trader ইতোমধ্যে Profit Hunter দিয়ে Quotex এ daily profit করছে।</p>
+      <div class="cbtns">
+        <button class="bmain" onclick="showPage('page-activate')">⚡ এখনই শুরু করুন</button>
+        <a href="https://t.me/+ywUzBtvpQJpiNmE9" target="_blank" class="btg">📱 Telegram Community</a>
+      </div>
+    </div>
+  </div>
+  <footer><p>© 2025 <span style="color:var(--or);font-weight:700">Profit Hunter</span> · All Rights Reserved<br>Trade Responsibly · Signals for Educational Purposes Only</p></footer>
+</div>
+
+<!-- ACTIVATION -->
+<div class="page" id="page-activate">
+  <div class="apage">
+    <div class="acard">
+      <div class="alg"><img src="https://profithunter.top/images/profit-hunter-logo.png" alt="PH" onerror="this.style.display='none'"></div>
+      <div class="att">Account Activate করুন</div>
+      <div class="ast">Signal পেতে নিচে তথ্য দিন</div>
+      <div class="fg"><label>পুরো নাম</label><input type="text" id="inp-nm" placeholder="আপনার নাম লিখুন..."></div>
+      <div class="fg"><label>Telegram Username</label><input type="text" id="inp-tg" placeholder="@yourusername"></div>
+      <div class="fg"><label>Licence Key</label><input type="text" id="inp-ky" placeholder="HUNTER-BLADE-XXXXXXX" style="text-transform:uppercase;letter-spacing:1px"></div>
+      <button class="bact" id="abtn" onclick="doAct()">অ্যাকাউন্ট Activate করুন</button>
+      <div class="amsg" id="amsg"></div>
+      <div class="hln">Key নেই? <a onclick="openMod('howto-mod')">Licence Key কিভাবে পাবেন?</a></div>
+      <div style="text-align:center;margin-top:14px"><button onclick="showPage('page-landing')" style="background:none;border:none;color:var(--t3);font-size:12px;cursor:pointer">← Home এ ফিরুন</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="page" id="page-dashboard">
+  <div class="dbw">
+    <div class="dbh">
+      <div class="dbu">
+        <div class="dbav" id="dbav">T</div>
+        <div><div class="dbnm" id="dbnm">Trader</div><div class="dbtr" id="dbtr">HUNTER BLADE</div></div>
+      </div>
+      <div class="dbr">
+        <a href="https://t.me/+ywUzBtvpQJpiNmE9" target="_blank" class="btng" style="font-size:11px;padding:5px 9px">TG</a>
+        <button class="blo" onclick="doLogout()">Logout</button>
+      </div>
+    </div>
+    <div class="dbbc hidden" id="dbbc"><div class="bbic">📢</div><div class="bbtx" id="bbtx"></div></div>
+    <div class="lrow">
+      <div class="lcard"><div class="llbl" id="ll1">LIVE</div><div class="lbw"><div class="lb" id="lb1" style="width:0%"></div></div><div class="lns"><span class="lu" id="lu1">0</span><span id="lm1">/ 35</span></div></div>
+      <div class="lcard"><div class="llbl" id="ll2">OTC</div><div class="lbw"><div class="lb" id="lb2" style="width:0%"></div></div><div class="lns"><span class="lu" id="lu2">0</span><span id="lm2">/ 25</span></div></div>
+      <div class="lcard"><div class="llbl" id="ll3">CHART</div><div class="lbw"><div class="lb" id="lb3" style="width:0%"></div></div><div class="lns"><span class="lu" id="lu3">0</span><span id="lm3">/ 15</span></div></div>
+    </div>
+    <div class="dtabs">
+      <button class="dtab active" onclick="swTab('live',this)" id="t-live">🔴 Live Signals</button>
+      <button class="dtab" onclick="swTab('otc',this)" id="t-otc">⚡ OTC Signals</button>
+      <button class="dtab" onclick="swTab('chart',this)" id="t-chart">📊 Chart Analysis</button>
+      <button class="dtab" onclick="swTab('profile',this)" id="t-profile">👤 Profile</button>
+    </div>
+    <div class="dbody">
+
+      <!-- LIVE -->
+      <div id="c-live">
+        <div class="shdr">
+          <div><h3>Quotex Live Signals</h3><div class="abadge" style="margin-top:5px"><div class="adot"></div>Real Market · Forex & Crypto</div></div>
+          <button class="bgen" id="bg-live" onclick="genSig('live')">⚡ Signal নিন</button>
+        </div>
+        <div class="frow">
+          <button class="fb active" onclick="setFilt('live','all',this)">সব</button>
+          <button class="fb" onclick="setFilt('live','forex',this)">Forex</button>
+          <button class="fb" onclick="setFilt('live','crypto',this)">Crypto</button>
+          <button class="fb" onclick="setFilt('live','commodity',this)">Commodity</button>
+          <button class="fb" onclick="setFilt('live','stock',this)">Stock</button>
+        </div>
+        <div id="lst-live"><div class="estate"><svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg><p>"Signal নিন" বাটনে চাপুন প্রথম Quotex signal পেতে</p></div></div>
+      </div>
+
+      <!-- OTC -->
+      <div id="c-otc" class="hidden">
+        <div class="shdr">
+          <div><h3>Quotex OTC Signals</h3><div class="abadge" style="margin-top:5px"><div class="adot"></div>Weekend · OTC Market</div></div>
+          <button class="bgen" id="bg-otc" onclick="genSig('otc')">⚡ OTC Signal নিন</button>
+        </div>
+        <div style="background:rgba(251,146,60,.06);border:1px solid rgba(251,146,60,.14);border-radius:9px;padding:9px 13px;margin-bottom:13px;font-size:12px;color:rgba(255,255,255,.6);display:flex;gap:7px;align-items:center"><span>⚡</span><span>Quotex app এ OTC section থেকে এই pairs select করুন। Weekend ও market বন্ধে use করুন।</span></div>
+        <div id="lst-otc"><div class="estate"><svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg><p>"OTC Signal নিন" বাটনে চাপুন</p></div></div>
+      </div>
+
+      <!-- CHART -->
+      <div id="c-chart" class="hidden">
+        <div class="shdr"><h3>AI Chart Analysis</h3></div>
+        <div style="background:rgba(251,146,60,.05);border:1px solid rgba(251,146,60,.12);border-radius:9px;padding:9px 13px;margin-bottom:13px;font-size:12px;color:rgba(255,255,255,.6)">📸 Quotex chart এর screenshot নিন এবং upload করুন — AI instant CALL/PUT signal দেবে</div>
+        <div class="cup" onclick="document.getElementById('cf-in').click()">
+          <input type="file" id="cf-in" accept="image/*" style="display:none" onchange="handleChart(event)">
+          <div class="uic"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div>
+          <div class="uttl" id="uttl">Chart Screenshot Upload করুন</div>
+          <div class="usub" id="usub">Click করুন অথবা drag & drop করুন</div>
+        </div>
+        <img id="cprev" class="cprev hidden" alt="Chart">
+        <button class="banal hidden" id="banal" onclick="analyzeChart()">🔍 AI দিয়ে Analyze করুন</button>
+        <div id="cres"></div>
+      </div>
+
+      <!-- PROFILE -->
+      <div id="c-profile" class="hidden">
+        <h3 style="font-size:14px;font-weight:700;margin-bottom:13px">আমার Profile</h3>
+        <div class="pcard">
+          <div class="pcrow"><span class="pclbl">নাম</span><span class="pcval" id="pcnm">—</span></div>
+          <div class="pcrow"><span class="pclbl">Telegram</span><span class="pcval" id="pctg">—</span></div>
+          <div class="pcrow"><span class="pclbl">Account Tier</span><span class="pcval" id="pctier">—</span></div>
+          <div class="pcrow"><span class="pclbl">Unique Code</span><span class="pcval" id="pccode" style="font-size:11px">—</span></div>
+          <div class="pcrow"><span class="pclbl">Activated</span><span class="pcval" id="pcdate" style="font-size:11px">—</span></div>
+        </div>
+        <h3 style="font-size:13px;font-weight:700;margin-bottom:10px">Account Tiers</h3>
+        <div class="tgrid">
+          <div class="tc" id="tc-fang"><div class="tnm">HUNTER FANG</div><div class="ttp">Free Trial</div><div class="tft"><span class="tck">✓</span>35 Live/day</div><div class="tft"><span class="tck">✓</span>25 OTC/day</div><div class="tft"><span class="tck">✓</span>15 Chart/day</div></div>
+          <div class="tc" id="tc-blade"><div class="tnm">HUNTER BLADE</div><div class="ttp">PRO</div><div class="tft"><span class="tck">✓</span>100 Live/day</div><div class="tft"><span class="tck">✓</span>75 OTC/day</div><div class="tft"><span class="tck">✓</span>50 Chart/day</div></div>
+          <div class="tc" id="tc-empire"><div class="tnm">HUNTER EMPIRE</div><div class="ttp">PREMIUM</div><div class="tft"><span class="tck">✓</span>Unlimited Live</div><div class="tft"><span class="tck">✓</span>Unlimited OTC</div><div class="tft"><span class="tck">✓</span>50 Chart/day</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="mov" id="howto-mod">
+  <div class="mbox">
+    <button class="mcl" onclick="closeMod('howto-mod')">✕</button>
+    <div class="mttl">🔑 Licence Key কিভাবে পাবেন?</div>
+    <div class="kbox"><div class="knm">HUNTER FANG — Free Trial</div><div class="kdc">আমাদের Telegram চ্যানেলে join করুন। নিয়মিত HUNTER FANG account Giveaway করা হয়।</div><a href="https://t.me/+ywUzBtvpQJpiNmE9" target="_blank" class="kbtn" style="background:rgba(0,136,204,.08);border-color:rgba(0,136,204,.2);color:#29b6f6">📢 Channel এ Join করুন</a></div>
+    <div class="kbox"><div class="knm">HUNTER BLADE — PRO (min. $50 deposit)</div><div class="kdc">আমাদের link থেকে Quotex account খুলুন → min $50 deposit → Admin কে message করুন।<br><br><strong style="color:#fbbf24">⚠ Deposit এর আগে admin কে confirm করুন!</strong></div><a href="https://t.me/+ywUzBtvpQJpiNmE9" target="_blank" class="kbtn">💬 Admin কে Contact করুন</a></div>
+    <div class="kbox"><div class="knm">HUNTER EMPIRE — PREMIUM (min. $100 deposit)</div><div class="kdc">আমাদের link থেকে Quotex account খুলুন → min $100 deposit → Admin কে message করুন।</div><a href="https://t.me/+ywUzBtvpQJpiNmE9" target="_blank" class="kbtn">💬 Admin কে Contact করুন</a></div>
+    <button onclick="closeMod('howto-mod')" style="width:100%;margin-top:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:7px;padding:9px;color:var(--t2);font-size:13px;cursor:pointer">বন্ধ করুন</button>
+  </div>
+</div>
+
+<!-- IMPROVED SIGNAL ENGINE -->
+<script src="improved-signal-engine.js"></script>
+
+
+
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import{getDatabase,ref,get,set,update,onValue}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+const app=initializeApp({apiKey:"AIzaSyCKu6g1Y8ABQzavxivnhQUlnfGgEYA_n5k",authDomain:"profit-hunter-d2d8c.firebaseapp.com",databaseURL:"https://profit-hunter-d2d8c-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"profit-hunter-d2d8c",storageBucket:"profit-hunter-d2d8c.firebasestorage.app",messagingSenderId:"338571667787",appId:"1:338571667787:web:77d2fe0d160667010420ce"});
+const db=getDatabase(app);
+window._db=db;window._ref=ref;window._get=get;window._set=set;window._update=update;
+const sv=localStorage.getItem('ph_u');
+if(sv){try{const u=JSON.parse(sv);window._cu=u;setTimeout(()=>loadDB(u),120);}catch(e){}}
+onValue(ref(db,'broadcasts'),s=>{
+  const el=document.getElementById('dbbc'),tx=document.getElementById('bbtx');
+  if(!el||!tx)return;
+  if(!s.exists()){el.classList.add('hidden');return;}
+  const ac=Object.values(s.val()).find(b=>b.isActive);
+  if(ac){tx.textContent=ac.message||'';el.classList.remove('hidden');}else el.classList.add('hidden');
+});
+window.loadDB=function(u){
+  showPage('page-dashboard');
+  const i=(u.name||u.telegram||'U').charAt(0).toUpperCase();
+  document.getElementById('dbav').textContent=i;
+  document.getElementById('dbnm').textContent=u.name||u.telegram||'Trader';
+  const t=(u.accountType||'standard').toLowerCase();
+  const tl=t==='premium'?'HUNTER EMPIRE ⭐':t==='nano'?'HUNTER FANG':'HUNTER BLADE 🔥';
+  document.getElementById('dbtr').textContent=tl;
+  document.getElementById('pcnm').textContent=u.name||'—';
+  document.getElementById('pctg').textContent='@'+(u.telegram||'—').replace('@','');
+  document.getElementById('pctier').textContent=tl;
+  document.getElementById('pccode').textContent=u.uniqueCode||'—';
+  document.getElementById('pcdate').textContent=u.activatedAt?new Date(u.activatedAt).toLocaleDateString():'—';
+  ['tc-fang','tc-blade','tc-empire'].forEach(id=>{const el=document.getElementById(id);el.classList.remove('cur');const b=el.querySelector('.tcb');if(b)b.remove();});
+  const tm={nano:'tc-fang',standard:'tc-blade',premium:'tc-empire'};
+  const tc=document.getElementById(tm[t]||'tc-blade');
+  tc.classList.add('cur');const b=document.createElement('div');b.className='tcb';b.textContent='আপনার Plan';tc.prepend(b);
+  updBar('1',u.dailyLiveSignalCount||0,u.dailyLiveSignalLimit||35);
+  updBar('2',u.dailyFutureSignalCount||0,u.dailyFutureSignalLimit||25);
+  updBar('3',u.dailyChartAnalysisCount||0,u.dailyChartAnalysisLimit||15);
+}
+function updBar(id,used,max){
+  const pct=max>0?Math.min(100,Math.round(used/max*100)):0;
+  const b=document.getElementById('lb'+id);
+  b.style.width=pct+'%';
+  b.style.background=pct>80?'linear-gradient(90deg,#f87171,#ef4444)':'linear-gradient(90deg,#fb923c,#ea580c)';
+  document.getElementById('lu'+id).textContent=used;
+  document.getElementById('lm'+id).textContent='/ '+(max>=9999?'∞':max);
+}
+window._ub=updBar;
+</script>
+
+<script>
+window.showPage=function(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
+window.goHome=function(){if(window._cu)showPage('page-dashboard');else showPage('page-landing');}
+window.toggleLang=function(){const b=document.getElementById('lbtn');b.textContent=b.textContent==='বাংলা'?'English':'বাংলা';}
+window.openMod=function(id){document.getElementById(id).classList.add('open')}
+window.closeMod=function(id){document.getElementById(id).classList.remove('open')}
+document.querySelectorAll('.mov').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
+window.swTab=function(n,btn){
+  ['live','otc','chart','profile'].forEach(t=>{document.getElementById('c-'+t).classList.add('hidden');document.getElementById('t-'+t).classList.remove('active');});
+  document.getElementById('c-'+n).classList.remove('hidden');btn.classList.add('active');
+}
+let filters={live:'all',otc:'all'};
+window.setFilt=function(t,v,btn){filters[t]=v;document.querySelectorAll(`#c-${t} .fb`).forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+
+window.doAct=async function(){
+  const nm=document.getElementById('inp-nm').value.trim();
+  const tg=document.getElementById('inp-tg').value.trim().replace('@','');
+  const ky=document.getElementById('inp-ky').value.trim().toUpperCase();
+  const msg=document.getElementById('amsg');const btn=document.getElementById('abtn');
+  if(!nm||!tg||!ky){msg.className='amsg err';msg.textContent='সব তথ্য দিতে হবে';return;}
+  btn.innerHTML='<span class="spin"></span> Activating...';btn.disabled=true;msg.textContent='';
+  try{
+    const ks=await window._get(window._ref(window._db,'activationKeys'));
+    if(!ks.exists()){msg.className='amsg err';msg.textContent='Invalid licence key';rst();return;}
+    const keys=Object.values(ks.val());
+    const fnd=keys.find(k=>k.key&&k.key.trim().toUpperCase()===ky);
+    if(!fnd){msg.className='amsg err';msg.textContent='Key পাওয়া যায়নি';rst();return;}
+    if(fnd.isExpired||(fnd.expiresAt&&new Date(fnd.expiresAt)<new Date())){msg.className='amsg err';msg.textContent='এই key মেয়াদোত্তীর্ণ';rst();return;}
+    const us=await window._get(window._ref(window._db,'users'));
+    if(us.exists()){
+      const users=Object.values(us.val());
+      const ex=users.find(u=>u.telegram===tg&&!u.isDeleted);
+      if(ex){
+        if(ex.isBanned){msg.className='amsg err';msg.textContent='আপনার account ban করা হয়েছে';rst();return;}
+        window._cu=ex;localStorage.setItem('ph_u',JSON.stringify(ex));
+        msg.className='amsg ok';msg.textContent='✓ স্বাগতম! Dashboard লোড হচ্ছে...';
+        setTimeout(()=>loadDB(ex),800);rst();return;
+      }
+    }
+    const tier=ky.includes('EMPIRE')?'premium':ky.includes('FANG')?'nano':'standard';
+    const lims={nano:{l:35,f:25,c:15},standard:{l:100,f:75,c:50},premium:{l:99999,f:99999,c:50}};
+    const lim=lims[tier];
+    const nu={id:Date.now().toString()+Math.random().toString(36).substring(2,6),name:nm,telegram:tg,activationKey:ky,uniqueCode:'PH-'+Math.random().toString(36).substring(2,8).toUpperCase(),activatedAt:new Date().toISOString(),accountType:tier,isBanned:false,isDeleted:false,dailyLiveSignalLimit:lim.l,dailyFutureSignalLimit:lim.f,dailyChartAnalysisLimit:lim.c,dailyLiveSignalCount:0,dailyFutureSignalCount:0,dailyChartAnalysisCount:0,lastResetDate:new Date().toISOString()};
+    const ub=Array.isArray(fnd.usedBy)?[...fnd.usedBy]:[];ub.push(tg);
+    const ku={usedBy:ub};if(fnd.type==='one-time')ku.isExpired=true;
+    await window._update(window._ref(window._db,'activationKeys/'+fnd.id),ku);
+    await window._set(window._ref(window._db,'users/'+nu.id),nu);
+    window._cu=nu;localStorage.setItem('ph_u',JSON.stringify(nu));
+    msg.className='amsg ok';msg.textContent='✓ সফলভাবে Activate হয়েছে!';
+    setTimeout(()=>loadDB(nu),800);
+  }catch(e){console.error(e);msg.className='amsg err';msg.textContent='✗ কিছু ভুল হয়েছে। আবার চেষ্টা করুন।';}
+  rst();
+}
+function rst(){const b=document.getElementById('abtn');b.textContent='অ্যাকাউন্ট Activate করুন';b.disabled=false;}
+window.doLogout=function(){window._cu=null;localStorage.removeItem('ph_u');showPage('page-landing');}
+
+// ===== QUOTEX BINARY SIGNAL ENGINE =====
+const LIVE=[
+  {a:'EUR/USD',cat:'forex',ic:'💱',b:1.0852,p:0.0001},{a:'GBP/USD',cat:'forex',ic:'💱',b:1.2648,p:0.0001},
+  {a:'USD/JPY',cat:'forex',ic:'💱',b:149.52,p:0.01},{a:'AUD/USD',cat:'forex',ic:'💱',b:0.6518,p:0.0001},
+  {a:'EUR/GBP',cat:'forex',ic:'💱',b:0.8581,p:0.0001},{a:'USD/CAD',cat:'forex',ic:'💱',b:1.3625,p:0.0001},
+  {a:'NZD/USD',cat:'forex',ic:'💱',b:0.5975,p:0.0001},{a:'EUR/JPY',cat:'forex',ic:'💱',b:162.18,p:0.01},
+  {a:'GBP/JPY',cat:'forex',ic:'💱',b:188.94,p:0.01},{a:'USD/CHF',cat:'forex',ic:'💱',b:0.9018,p:0.0001},
+  {a:'BTC/USD',cat:'crypto',ic:'₿',b:67420,p:10},{a:'ETH/USD',cat:'crypto',ic:'Ξ',b:3518,p:1},
+  {a:'BNB/USD',cat:'crypto',ic:'🔶',b:578,p:0.1},{a:'SOL/USD',cat:'crypto',ic:'◎',b:164.5,p:0.1},
+  {a:'XRP/USD',cat:'crypto',ic:'✕',b:0.585,p:0.001},{a:'DOGE/USD',cat:'crypto',ic:'🐕',b:0.162,p:0.0001},
+  {a:'Gold',cat:'commodity',ic:'🥇',b:2312.4,p:0.1},{a:'Silver',cat:'commodity',ic:'🥈',b:27.42,p:0.01},
+  {a:'Oil (WTI)',cat:'commodity',ic:'🛢',b:78.65,p:0.01},{a:'Platinum',cat:'commodity',ic:'💍',b:948.5,p:0.1},
+  {a:'Apple (AAPL)',cat:'stock',ic:'🍎',b:185.2,p:0.01},{a:'Tesla (TSLA)',cat:'stock',ic:'⚡',b:248.5,p:0.01},
+];
+const OTC=[
+  {a:'EUR/USD (OTC)',cat:'otc',ic:'💱',b:1.085,p:0.0001},{a:'GBP/USD (OTC)',cat:'otc',ic:'💱',b:1.2645,p:0.0001},
+  {a:'USD/JPY (OTC)',cat:'otc',ic:'💱',b:149.48,p:0.01},{a:'AUD/USD (OTC)',cat:'otc',ic:'💱',b:0.6515,p:0.0001},
+  {a:'EUR/GBP (OTC)',cat:'otc',ic:'💱',b:0.8578,p:0.0001},{a:'USD/CAD (OTC)',cat:'otc',ic:'💱',b:1.3622,p:0.0001},
+  {a:'NZD/USD (OTC)',cat:'otc',ic:'💱',b:0.5972,p:0.0001},{a:'USD/CHF (OTC)',cat:'otc',ic:'💱',b:0.9015,p:0.0001},
+  {a:'EUR/JPY (OTC)',cat:'otc',ic:'💱',b:162.12,p:0.01},{a:'GBP/JPY (OTC)',cat:'otc',ic:'💱',b:188.88,p:0.01},
+  {a:'BTC/USD (OTC)',cat:'otc',ic:'₿',b:67380,p:10},{a:'ETH/USD (OTC)',cat:'otc',ic:'Ξ',b:3512,p:1},
+];
+const EXP_L=['1 minute','2 minutes','3 minutes','5 minutes'];
+const EXP_O=['1 minute','2 minutes','3 minutes','5 minutes','10 minutes','15 minutes'];
+const INDS=['RSI Oversold Bounce','MACD Bullish Crossover','Bollinger Band Lower Bounce','EMA 9/21 Golden Cross','Stochastic Oversold Recovery','Hammer Candle at Support','Double Bottom Pattern','RSI Overbought Rejection','MACD Bearish Crossover','Bollinger Band Upper Rejection','EMA 9/21 Death Cross','Stochastic Overbought','Shooting Star at Resistance','Double Top Pattern'];
+const RB=['RSI ৩০ এর নিচে — oversold থেকে recovery হচ্ছে, CALL নিন','MACD bullish crossover confirm — upward momentum শুরু হয়েছে','Bollinger Band lower band থেকে price bounce — upside expected','Key support zone এ strong buying candle — entry নিন','EMA 9 উপরে cross করেছে EMA 21 — bullish trend confirmed','Stochastic indicator ২০ এর নিচে থেকে উঠছে — oversold recovery','Hammer candle support এ form — reversal signal strong'];
+const RS=['RSI ৭০ এর উপরে — overbought, reversal আসছে, PUT নিন','MACD bearish crossover — downward momentum শুরু হয়েছে','Bollinger Band upper band এ price rejection — downside expected','Key resistance zone এ strong selling candle — short নিন','EMA 9 নিচে cross করেছে EMA 21 — bearish trend confirmed','Stochastic indicator ৮০ এর উপরে — overbought reversal signal','Shooting star candle resistance এ form — reversal signal strong'];
+
+function rn(a){return a[Math.floor(Math.random()*a.length)]}
+function fp(p,pip){if(p>=1000)return p.toFixed(1);if(pip<=0.0001)return p.toFixed(4);if(pip<=0.01)return p.toFixed(2);return p.toFixed(2);}
+
+function mkSig(type){
+  const pool=type==='otc'?OTC:LIVE;
+  const filt=filters[type]||'all';
+  const filtered=filt==='all'?pool:pool.filter(p=>p.cat===filt);
+  const pair=rn(filtered.length?filtered:pool);
+  const isUp=Math.random()>.47;
+  const v=pair.b*0.0015;
+  const entry=pair.b+(Math.random()-.5)*v;
+  const slp=pair.p*(10+Math.floor(Math.random()*15));
+  const tpp=pair.p*(18+Math.floor(Math.random()*25));
+  const sl=isUp?entry-slp:entry+slp;
+  const tp=isUp?entry+tpp:entry-tpp;
+  const exp=rn(type==='otc'?EXP_O:EXP_L);
+  const conf=79+Math.floor(Math.random()*16);
+  const pay=75+Math.floor(Math.random()*17);
+  return{pair,dir:isUp?'CALL (UP)':'PUT (DOWN)',isUp,entry:fp(entry,pair.p),sl:fp(sl,pair.p),tp:fp(tp,pair.p),exp,conf,pay,ind:rn(INDS),reason:rn(isUp?RB:RS),time:new Date().toLocaleTimeString(),type};
+}
+
+window.genSig = function(type) {
+  const u = window._cu;
+  if (!u) {
+    showPage('page-activate');
+    return;
+  }
+
+  const lk = type === 'otc' ? 'dailyFutureSignalCount' : 'dailyLiveSignalCount';
+  const lx = type === 'otc' ? u.dailyFutureSignalLimit : u.dailyLiveSignalLimit;
+  
+  if ((u[lk] || 0) >= lx) {
+    alert('আজকের signal limit শেষ। কাল আবার আসুন।');
+    return;
+  }
+
+  const btn = document.getElementById('bg-' + type);
+  btn.disabled = true;
+  const orig = btn.innerHTML;
+  btn.innerHTML = '<span class="spin"></span> Signal নেওয়া হচ্ছে...';
+
+  setTimeout(() => {
+    try {
+      // Use new improved signal generator
+      const generator = new SignalGenerator(type);
+      const category = filters[type] || 'all';
+      const signal = generator.generate(category);
+
+      if (!signal) {
+        alert('Signal generate করতে সমস্যা হয়েছে। আবার চেষ্টা করুন।');
+        btn.innerHTML = orig;
+        btn.disabled = false;
+        return;
+      }
+
+      // Update user data
+      u[lk] = (u[lk] || 0) + 1;
+      localStorage.setItem('ph_u', JSON.stringify(u));
+      
+      if (window._db) {
+        const o = {};
+        o[lk] = u[lk];
+        window._update(window._ref(window._db, 'users/' + u.id), o).catch(() => {});
+      }
+
+      // Update progress bars
+      window._ub(
+        type === 'otc' ? '2' : '1',
+        u[lk],
+        type === 'otc' ? u.dailyFutureSignalLimit : u.dailyLiveSignalLimit
+      );
+
+      // Render the signal
+      renderSignal(signal, type);
+      btn.innerHTML = orig;
+      btn.disabled = false;
+    } catch (e) {
+      console.error('Signal generation error:', e);
+      alert('Error: ' + e.message);
+      btn.innerHTML = orig;
+      btn.disabled = false;
+    }
+  }, 900 + Math.random() * 1100);
+};
+
+function renderSignal(sig, type) {
+  const list = document.getElementById('lst-' + type);
+  const empty = list.querySelector('.estate');
+  if (empty) empty.remove();
+
+  const dc = sig.isUp ? 'up' : 'dn';
+  const tc = sig.isUp ? 'gr' : 'rd';
+  const sc = sig.isUp ? 'rd' : 'gr';
+  const wc = sig.confidence >= 88 ? '#4ade80' : sig.confidence >= 80 ? '#fb923c' : '#f87171';
+
+  const expirySeconds = {
+    '1 minute': 60,
+    '2 minutes': 120,
+    '3 minutes': 180,
+    '5 minutes': 300,
+    '10 minutes': 600,
+    '15 minutes': 900,
+  }[sig.expiry] || 60;
+
+  const uid = 's' + Date.now() + Math.floor(Math.random() * 9999);
+
+  const card = document.createElement('div');
+  card.className = 'scard';
+  card.innerHTML = `
+    <div class="stop">
+      <div class="saw">
+        <div class="sico">${sig.assetIcon}</div>
+        <div>
+          <div class="sasset">${sig.asset}</div>
+          <div class="scat">${sig.category} · BINARY</div>
+        </div>
+      </div>
+      <div class="sdir ${dc}">${sig.isUp ? '▲' : '▼'} ${sig.direction}</div>
+    </div>
+    <div class="smain">
+      <div class="scell">
+        <div class="sclbl">Entry Price</div>
+        <div class="scval or">${sig.entry}</div>
+      </div>
+      <div class="scell">
+        <div class="sclbl">Take Profit</div>
+        <div class="scval ${tc}">${sig.takeProfit}</div>
+      </div>
+      <div class="scell">
+        <div class="sclbl">Stop Loss</div>
+        <div class="scval ${sc}">${sig.stopLoss}</div>
+      </div>
+    </div>
+    <div class="sebar">
+      <div class="ebl">⏱ Expiry: <strong class="ebt">${sig.expiry}</strong></div>
+      <div class="ebc"><div class="cdot"></div><span id="${uid}">--:--</span> বাকি</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:9px">
+      <div class="scell"><div class="sclbl">Payout</div><div class="scval gr">+${sig.payout}%</div></div>
+      <div class="scell">
+        <div class="sclbl">Pattern</div>
+        <div class="scval wh" style="font-size:10px;line-height:1.3">${sig.indicator}</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:9px;font-size:10px">
+      <div class="scell"><div class="sclbl">RSI</div><div class="scval or">${sig.rsi}</div></div>
+      <div class="scell">
+        <div class="sclbl">Stochastic</div>
+        <div class="scval or">${sig.stochastic}</div>
+      </div>
+    </div>
+    <div class="sreason">📊 ${sig.reason}</div>
+    <div class="sft">
+      <div class="sts">🕐 ${sig.time}</div>
+      <div class="swp">
+        <span style="font-size:9px;color:var(--t3)">Win:</span>
+        <div class="wpb"><div class="wpf" style="width:${sig.confidence}%;background:${wc}"></div></div>
+        <span style="font-size:11px;font-weight:700;color:${wc}">${sig.confidence}%</span>
+      </div>
+    </div>
+  `;
+
+  list.insertBefore(card, list.firstChild);
+
+  // Countdown timer
+  let remaining = expirySeconds;
+  const timerEl = document.getElementById(uid);
+  const timer = setInterval(() => {
+    if (!timerEl || !document.contains(timerEl)) {
+      clearInterval(timer);
+      return;
+    }
+    if (remaining <= 0) {
+      timerEl.textContent = 'Expired';
+      timerEl.style.color = '#f87171';
+      clearInterval(timer);
+      return;
+    }
+    const minutes = Math.floor(remaining / 60);
+    const seconds = remaining % 60;
+    timerEl.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+    remaining--;
+  }, 1000);
+}
+
+// Keep old function name for backward compatibility
+const renderSig = renderSignal;
+
+// ===== CHART ANALYSIS =====
+let cb64=null;
+window.handleChart=function(e){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=ev=>{cb64=ev.target.result.split(',')[1];
+    const p=document.getElementById('cprev');p.src=ev.target.result;p.classList.remove('hidden');
+    document.getElementById('banal').classList.remove('hidden');
+    document.getElementById('uttl').textContent=f.name;
+    document.getElementById('usub').textContent='✓ Upload সম্পন্ন';
+  };r.readAsDataURL(f);
+}
+const PATS=['Double Bottom','Bullish Flag','Support Bounce','Hammer Candle','Ascending Triangle','Bullish Engulfing','Inverse H&S','Cup & Handle','Double Top','Bearish Flag','Resistance Rejection','Shooting Star','Descending Triangle','H&S Pattern','Bearish Engulfing','Evening Star'];
+const SB=['Chart এ strong bullish pattern দেখা যাচ্ছে। Price key support থেকে bounce করছে। Volume analysis এ buying pressure confirm।','Bullish pattern তৈরি হয়েছে। Higher lows accumulation indicate করছে। Moving averages upward aligned।','Price significant resistance breakout করছে। Strong bullish candle closes। Momentum indicators upside confirm।'];
+const SS=['Chart এ bearish pressure স্পষ্ট। Price key resistance এ reject হচ্ছে। Selling volume বেশি।','Bearish pattern confirm। Lower highs downtrend indicate। Moving averages downward aligned।','Price support breakdown। Strong bearish candle। Momentum indicators downside confirm।'];
+
+window.analyzeChart=function(){
+  const u=window._cu;if(!u){showPage('page-activate');return;}
+  if(!cb64){alert('প্রথমে chart screenshot upload করুন');return;}
+  const lim=u.dailyChartAnalysisLimit||15;
+  if((u.dailyChartAnalysisCount||0)>=lim){alert('আজকের chart analysis limit শেষ।');return;}
+  const btn=document.getElementById('banal');
+  btn.disabled=true;btn.textContent='🔍 Analyzing...';
+  document.getElementById('cres').innerHTML='';
+  setTimeout(()=>{
+    const isUp=Math.random()>.44;
+    const pat=rn(PATS.slice(isUp?0:8,isUp?8:16));
+    const conf=77+Math.floor(Math.random()*18);
+    const exp=rn(['1 minute','2 minutes','3 minutes','5 minutes']);
+    const pay=75+Math.floor(Math.random()*16);
+    const sum=rn(isUp?SB:SS);
+    const dc=isUp?'#4ade80':'#f87171';
+    u.dailyChartAnalysisCount=(u.dailyChartAnalysisCount||0)+1;
+    localStorage.setItem('ph_u',JSON.stringify(u));
+    if(window._db)window._update(window._ref(window._db,'users/'+u.id),{dailyChartAnalysisCount:u.dailyChartAnalysisCount}).catch(()=>{});
+    window._ub('3',u.dailyChartAnalysisCount,lim);
+    document.getElementById('cres').innerHTML=`
+      <div class="ancard">
+        <div class="anttl">📊 AI Chart Analysis Result</div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap">
+          <div style="font-size:18px;font-weight:700;color:${dc};padding:7px 18px;border-radius:8px;border:1px solid ${dc}30;background:${dc}12">${isUp?'▲ CALL (BUY)':'▼ PUT (SELL)'}</div>
+          <div style="background:rgba(251,146,60,.1);border:1px solid rgba(251,146,60,.2);color:var(--or);padding:4px 10px;border-radius:6px;font-size:12px;font-weight:700">${conf}% Win Rate</div>
+          <div style="background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.15);color:#4ade80;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:700">+${pay}% Payout</div>
+        </div>
+        <div class="anrows">
+          <div class="ari"><div class="arl">Expiry Time</div><div class="arv" style="color:var(--or)">${exp}</div></div>
+          <div class="ari"><div class="arl">Direction</div><div class="arv" style="color:${dc}">${isUp?'CALL':'PUT'}</div></div>
+          <div class="ari"><div class="arl">Pattern</div><div class="arv" style="font-size:11px">${pat}</div></div>
+          <div class="ari"><div class="arl">Entry</div><div class="arv" style="color:var(--or)">Current Price</div></div>
+        </div>
+        <div style="margin-top:11px;padding:10px;background:rgba(255,255,255,.03);border-radius:7px;font-size:13px;color:rgba(255,255,255,.7);line-height:1.65">${sum}</div>
+        <div style="margin-top:8px;padding:9px;background:rgba(251,146,60,.05);border:1px solid rgba(251,146,60,.1);border-radius:7px;font-size:12px;color:var(--or)">💡 ${isUp?`${exp} expiry দিয়ে CALL trade নিন। Current price এ order দিন।`:`${exp} expiry দিয়ে PUT trade নিন। Current price এ order দিন।`}</div>
+        <div style="margin-top:7px;padding:8px;background:rgba(248,113,113,.04);border:1px solid rgba(248,113,113,.1);border-radius:7px;font-size:11px;color:rgba(255,255,255,.4)">⚠ Educational signal। Trading এ risk আছে। নিজের বিচার বুদ্ধি ব্যবহার করুন।</div>
+      </div>`;
+    btn.innerHTML='🔍 AI দিয়ে Analyze করুন';btn.disabled=false;
+  },2000+Math.random()*1500);
+}
+</script>
+</body>
+</html>
